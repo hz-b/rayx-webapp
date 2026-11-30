@@ -19,10 +19,9 @@ Graph used to display a traced reflectivity curve.
     type Props = { dataX?: number[]; dataY?: number[]; material?: string; density?: number; angle?: number };
     type PlotlyModule = typeof import("plotly.js-dist-min").default;
 
-    let { dataX, dataY, material, density, angle} = $props<Props>();
-    let plotElement: HTMLDivElement;
+    let { dataX, dataY, material, density, angle }: Props = $props();
+    let plotElement = $state<HTMLDivElement>();
     let plotly = $state<PlotlyModule | undefined>(undefined);
-    let hasRendered = false;
 
     onMount(() => {
         let disposed = false;
@@ -31,7 +30,6 @@ Graph used to display a traced reflectivity curve.
         });
         return () => {
             disposed = true;
-            if (plotly) plotly.purge(plotElement);
         };
     });
 
@@ -58,7 +56,6 @@ Graph used to display a traced reflectivity curve.
         // Graph Layout
         const layout = {
             autosize: true,
-            height: 700,
             margin: { l: 70, r: 24, t: 78, b: 64 },
             title: {
                 text: `Reflectivity — ${selectedMaterial} · Density: ${selectedDensity === -1 ? "default" : `${selectedDensity} g/cm³`} · Angle: ${selectedAngle}°`,
@@ -74,12 +71,8 @@ Graph used to display a traced reflectivity curve.
         // Graph Controls
         const config = { responsive: true, scrollZoom: true, doubleClick: "reset" as const, displaylogo: false };
 
-        // Init Plot
-        if (hasRendered) void graph.react(plotElement, trace, layout, config);
-        else {
-            void graph.newPlot(plotElement, trace, layout, config);
-            hasRendered = true;
-        }
+        // Init Graph
+        void graph.react(plotElement, trace, layout, config);
     });
 </script>
 
@@ -97,7 +90,7 @@ Graph used to display a traced reflectivity curve.
     .reflectivity-plot {
         width: 100%;
         height: 100%;
-        min-height: 360px;
+        overflow: hidden;
     }
 
     .Placeholder {

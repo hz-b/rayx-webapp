@@ -61,7 +61,7 @@
     }
 
     .bottom-navbar{
-        padding: 0 1rem;
+        padding: 0.2rem 1rem;
     }
 
     #hzb-icon {
