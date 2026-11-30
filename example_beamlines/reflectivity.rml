@@ -24,9 +24,9 @@
     <z>0.0000000000000000</z>
    </param>
    <param id="worldXdirection" enabled="F">
-    <x>0.9848077530122080</x>
+    <x>1.0000000000000000</x>
     <y>0.0000000000000000</y>
-    <z>0.1736481776669303</z>
+    <z>0.0000000000000000</z>
    </param>
    <param id="worldYdirection" enabled="F">
     <x>0.0000000000000000</x>
@@ -54,7 +54,7 @@
    <param id="geometricalShape" comment="rectangle" enabled="T">0</param>
    <param id="totalWidth" enabled="T">50</param>
    <param id="totalLength" enabled="T">200</param>
-   <param id="grazingIncAngle" enabled="T">10.0</param>
+   <param id="grazingIncAngle" enabled="T">0.0</param>
    <param id="distancePreceding" enabled="T">100</param>
    <param id="azimuthalAngle" enabled="T">0</param>
    <param id="systemMount" comment="standalone" enabled="T">0</param>
@@ -69,7 +69,7 @@
    <param id="reflectivityPhase" enabled="T">172.278</param>
    <param id="elementSubstrate" enabled="T">Au</param>
    <param id="roughnessSubstrate" enabled="T">1.0</param>
-   <param id="densitySubstrate" auto="F" enabled="T">19.32</param>
+   <param id="densitySubstrate" auto="F" enabled="T">-1.0</param>
    <param id="surfaceCoating" comment="Substrate only" enabled="T">0</param>
    <param id="coatingFile" absolute="" enabled="F" />
    <param id="numberLayer" enabled="F">2</param>
