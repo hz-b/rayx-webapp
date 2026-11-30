@@ -173,8 +173,6 @@ def trace(request: TraceRequest) -> TraceResponse:
         for source in range(len(beamline.sources)):
             mask = last_element == source
             Ein = get_electric_field_vector(df[mask])  # Ein: complex [Ex,Ey,Ez]
-            print("=" * 50)
-            print("EIN: ", Ein)
             electric_field_source = Ein
             incoming_rays.append(float(np.real(np.vdot(Ein, Ein))))
             incoming_efields.append(
@@ -191,7 +189,6 @@ def trace(request: TraceRequest) -> TraceResponse:
             else:
                 mask = last_element == len(beamline.sources)
                 Eout = get_electric_field_vector(df[mask])  # Eout: complex [Ex,Ey,Ez]
-                print("EOUT: ", Eout)
                 electric_field_mirror = Eout
                 outgoing.append(float(np.real(np.vdot(Eout, Eout))))
                 outgoing_efields.append(
@@ -212,7 +209,6 @@ def trace(request: TraceRequest) -> TraceResponse:
             reflectivity = (
                 float(Eout_intensity / Ein_intensity) if Ein_intensity != 0 else 0.0
             )
-            print("R:", Eout_intensity, "/", Ein_intensity, "=", reflectivity)
 
             # Add the electric field strength and reflectivity to the dataframe
             electric_fields = pd.concat(
