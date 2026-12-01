@@ -159,63 +159,123 @@ Displays the main settings for the reflectivity curve.
 </script>
 
 <div class="trace-settings" aria-busy={sending}>
-        <h3>Graph Settings</h3>
-        <Pane position="inline" theme={settingsTheme}>
-            <IntervalSlider
-                label="eV"
-                bind:value={energy}
-                min={0}
-                max={1000}
-                step={1}
-            />
-        </Pane>
+    <h3>Graph Settings</h3>
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <IntervalSlider
+                    label="Energy"
+                    bind:value={energy}
+                    min={0}
+                    max={1000}
+                    step={1}
+                />
+            </Pane>
+        </div>
+        <span class="unit">eV</span>
+    </div>
 
-        <h3>Mirror Settings</h3>
-        <Pane position="inline" theme={settingsTheme}>
-        <Slider
-            label="Angle (°)"
-            bind:value={mirror.angle}
-            min={-360}
-            max={360}
-            step={0.01}
-        />
-        <Text label="Material" bind:value={mirror.material} />
-        <Stepper
-            label="Density"
-            bind:value={mirror.density}
-            min={-1}
-            max={100}
-            step={0.01}
-        />
-        <Stepper
-            label="Roughness"
-            bind:value={mirror.roughness}
-            min={0}
-            max={1}
-            step={0.01}
-        />
-        <Stepper
-            label="LinearPol_0"
-            bind:value={mirror.linearPol_0}
-            min={-1}
-            max={1}
-            step={0.01}
-        />
-        <Stepper
-            label="LinearPol_45"
-            bind:value={mirror.linearPol_45}
-            min={-1}
-            max={1}
-            step={0.01}
-        />
-        <Stepper
-            label="CircularPol"
-            bind:value={mirror.CircularPol}
-            min={-1}
-            max={1}
-            step={0.01}
-        />
+    <h3>Mirror Settings</h3>
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Slider
+                    label="Angle"
+                    bind:value={mirror.angle}
+                    min={-360}
+                    max={360}
+                    step={0.01}
+                />
+            </Pane>
+        </div>
+        <span class="unit">°</span>
+    </div>
 
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Text label="Material" bind:value={mirror.material} />
+            </Pane>
+        </div>
+        <span class="unit"></span>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Stepper
+                    label="Density"
+                    bind:value={mirror.density}
+                    min={-1}
+                    max={100}
+                    step={0.01}
+                />
+            </Pane>
+        </div>
+        <span class="unit">g/cm³</span>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Stepper
+                    label="Roughness"
+                    bind:value={mirror.roughness}
+                    min={0}
+                    max={1}
+                    step={0.01}
+                />
+            </Pane>
+        </div>
+        <span class="unit">nm</span> <!-- put the roughness unit here -->
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Stepper
+                    label="LinearPol_0"
+                    bind:value={mirror.linearPol_0}
+                    min={-1}
+                    max={1}
+                    step={0.01}
+                />
+            </Pane>
+        </div>
+        <span class="unit"></span>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Stepper
+                    label="LinearPol_45"
+                    bind:value={mirror.linearPol_45}
+                    min={-1}
+                    max={1}
+                    step={0.01}
+                />
+            </Pane>
+        </div>
+        <span class="unit"></span>
+    </div>
+
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Stepper
+                    label="CircularPol"
+                    bind:value={mirror.CircularPol}
+                    min={-1}
+                    max={1}
+                    step={0.01}
+                />
+            </Pane>
+        </div>
+        <span class="unit"></span>
+    </div>
+
+    <Pane position="inline" theme={settingsTheme}>
         <Button
             title={sending ? 'Sending…' : 'Trace'}
             disabled={sending}
@@ -254,6 +314,24 @@ Displays the main settings for the reflectivity curve.
 
     .trace-settings :global(.tp-btnv_t) {
         font-size: var(--average-text-size);
+    }
+
+    /* Field with a unit behind it */
+    .row {
+        display: flex;
+        align-items: center;
+    }
+
+    .field {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .unit {
+        width: 3.5em;
+        flex-shrink: 0;
+        font-size: var(--average-text-size);
+        color: var(--color-text-on-white);
     }
 
     p {
