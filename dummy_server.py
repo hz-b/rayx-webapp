@@ -7,11 +7,11 @@ Run from the repository root with:
 
 from math import cos, sin, radians
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Annotated
-from source.api.scripts.Materials import MATERIALS
+from source.api.scripts.Materials import MATERIALS, isMaterialAllowed
 from source.api.scripts.rml import set_value_in_rml
 from source.api.scripts.math_methods import (
     generate_energy_beamlines,
@@ -93,7 +93,8 @@ def trace(request: TraceRequest) -> TraceResponse:
     angle = request.mirrorSettings.angle
     material = request.mirrorSettings.material
 
-    # TODO: Flag for illegal materials here
+    if not isMaterialAllowed(material):
+        raise HTTPException(status_code=422, detail="Illegal material type.")
 
     density = request.mirrorSettings.density
 
