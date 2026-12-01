@@ -32,7 +32,7 @@
     </div>
     <div class="bottom-navbar">
         <!--Available tool-pages-->
-        <ToolButton text="Reflectivity" link="https://www.nyan.cat/" isSelected={true}/>
+        <ToolButton text="Reflectivity" link="http://localhost:5173/reflectivity" isSelected={true}/>
         <ToolButton text="Beamline Tracer" link="https://www.nyan.cat/"/>
     </div>
 </div>
@@ -61,7 +61,7 @@
     }
 
     .bottom-navbar{
-        padding: 0.2rem 1rem;
+        padding: 0.4rem 1rem;
     }
 
     #hzb-icon {

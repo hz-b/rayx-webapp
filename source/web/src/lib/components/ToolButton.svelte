@@ -7,7 +7,8 @@
 <style>
     a {
         border-radius: 10px;
-        padding: 0 0.2rem;
+        padding: 0 0.8rem;
+        margin-right: 1rem;
     }
 
     a:hover {
