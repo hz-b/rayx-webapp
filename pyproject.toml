@@ -12,6 +12,9 @@ dependencies = [
     "plotly>=6.5.2",
     "pre-commit>=4.7.0",
     "python-dotenv>=1.2.2",
-    "rayx>=0.4.2",
+    "rayx",
     "ruff>=0.17.1",
 ]
+
+[tool.uv.sources]
+rayx = { path = "rayx-0.1.dev32-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" }

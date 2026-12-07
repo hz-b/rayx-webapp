@@ -151,19 +151,17 @@ def trace(request: TraceRequest) -> TraceResponse:
             "electric_field_z",
             "energy",
             "event_type",
-            "last_element_id",
+            "object_id",
             "order",
-            "path_length",
             "position_x",
             "position_y",
             "position_z",
-            "ray_id",
             "source_id",
         ]
 
         df = pd.DataFrame({col: getattr(traced_beamline, col) for col in columns})
 
-        last_element = df["last_element_id"]
+        last_element = df["object_id"]
 
         # region Reflectivity Calculations
         electric_field_source = 0

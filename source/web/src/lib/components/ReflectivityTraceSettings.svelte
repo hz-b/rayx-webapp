@@ -29,10 +29,10 @@ Displays the main settings for the reflectivity curve.
         onTrace?: (result: TraceResult) => void;
     } = $props();
 
-    let energy = $state<[number, number]>([20, 100]);
+    let energy = $state<[number, number]>([30, 100]);
 
     let mirror = $state({
-        angle: 0,
+        angle: 0.01,
         material: 'Au',
         density: -1,
         roughness: 1,
@@ -182,8 +182,8 @@ Displays the main settings for the reflectivity curve.
                 <Slider
                     label="Angle"
                     bind:value={mirror.angle}
-                    min={-360}
-                    max={360}
+                    min={0.01}
+                    max={90}
                     step={0.01}
                 />
             </Pane>
