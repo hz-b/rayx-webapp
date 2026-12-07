@@ -58,19 +58,19 @@
 	}
 
     :global(h2) {
-		font-size: 2rem;
-	}
-    :global(h3) {
-		font-size: 1.75rem;
-	}
-    :global(h4) {
 		font-size: 1.5rem;
 	}
-    :global(h5) {
+    :global(h3) {
 		font-size: 1.25rem;
 	}
-    :global(h6) {
+    :global(h4) {
 		font-size: 1rem;
+	}
+    :global(h5) {
+		font-size: 0.75rem;
+	}
+    :global(h6) {
+		font-size: 0.5rem;
 	}
 
     :global(p),
@@ -83,15 +83,15 @@
     }
 
     /* Links: no decoration, inherit color */
-    :global(a) {
+    :global(.link-no-decoration) {
         color: inherit;
         text-decoration: none;
 		color: var(--color-text-on-black);
 		font-size: var(--average-text-size);
     }
 
-    :global(a:hover),
-    :global(a:focus) {
+    :global(.link-no-decoration:hover),
+    :global(.link-no-decoration:focus) {
         text-decoration: none;
     }
 

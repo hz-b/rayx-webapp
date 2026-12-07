@@ -2,7 +2,7 @@
     let { text, isSelected = false, link} = $props();
 </script>
 
-<a href={link} class:selected={isSelected}>{text}</a>
+<a class='link-no-decoration' href={link} class:selected={isSelected}>{text}</a>
 
 <style>
     a {

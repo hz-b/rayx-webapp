@@ -24,9 +24,9 @@
     <z>0.0000000000000000</z>
    </param>
    <param id="worldXdirection" enabled="F">
-    <x>0.9993908270190958</x>
+    <x>0.9999999847691291</x>
     <y>0.0000000000000000</y>
-    <z>0.0348994967025010</z>
+    <z>0.0001745329243133</z>
    </param>
    <param id="worldYdirection" enabled="F">
     <x>0.0000000000000000</x>
@@ -54,7 +54,7 @@
    <param id="geometricalShape" comment="rectangle" enabled="T">0</param>
    <param id="totalWidth" enabled="T">50</param>
    <param id="totalLength" enabled="T">200</param>
-   <param id="grazingIncAngle" enabled="T">2.0</param>
+   <param id="grazingIncAngle" enabled="T">0.01</param>
    <param id="distancePreceding" enabled="T">100</param>
    <param id="azimuthalAngle" enabled="T">0</param>
    <param id="systemMount" comment="standalone" enabled="T">0</param>

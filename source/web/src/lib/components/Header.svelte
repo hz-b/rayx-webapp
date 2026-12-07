@@ -7,7 +7,7 @@
 <div class="navbar-container">
     <div class="top-navbar">
         <div class="top-navbar-logo-title-container">
-            <a href="https://www.helmholtz-berlin.de/" target="_blank">
+            <a class='link-no-decoration' href="https://www.helmholtz-berlin.de/" target="_blank">
                 <img src="/images/hzb-logo-a4-invers.svg" id="hzb-icon" alt="HZB-Logo inverse"/>
             </a>
             <h1>RAYX-WebApp</h1>

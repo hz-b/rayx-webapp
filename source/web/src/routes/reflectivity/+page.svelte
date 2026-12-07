@@ -3,6 +3,7 @@
     import Header from "#lib/components/Header.svelte";
     import ReflectivityTraceSettings from "#lib/components/ReflectivityTraceSettings.svelte";
     import ReflectivityGraph from "#lib/components/ReflectivityGraph.svelte";
+    import DisclaimerTable from "#lib/components/DisclaimerTable.svelte";
 
     let traceResult = $state<{
         dataX: number[];
@@ -20,6 +21,7 @@
             endpoint="http://localhost:8000/api/reflectivity"
             onTrace={(result) => (traceResult = result)}
         />
+        <DisclaimerTable />
     </ContentWindow>
     <ContentWindow title="Graph Viewer" width={70}>
         <ReflectivityGraph
