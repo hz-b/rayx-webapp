@@ -27,6 +27,7 @@ EnergyEV = Annotated[float, Field(ge=0, le=1000)]
 
 class GraphSettings(BaseModel):
     eV: tuple[EnergyEV, EnergyEV]
+    steps: int = Field(default=100, ge=1, le=10000)
 
 
 class MirrorSettings(BaseModel):
@@ -129,6 +130,7 @@ def trace(request: TraceRequest) -> TraceResponse:
         path,
         min_e=int(request.graphSettings.eV[0]),
         max_e=int(request.graphSettings.eV[1]),
+        steps=request.graphSettings.steps,
     )
 
     # Dataframe to hold the electric field strength (eV) for each element as well as the reflectivity used to plot the reflectivity curve

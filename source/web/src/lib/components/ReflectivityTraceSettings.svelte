@@ -8,6 +8,7 @@ Displays the main settings for the reflectivity curve.
     import IntervalSlider from 'svelte-tweakpane-ui/IntervalSlider.svelte';
     import Slider from 'svelte-tweakpane-ui/Slider.svelte';
     import Stepper from 'svelte-tweakpane-ui/Stepper.svelte';
+    import Checkbox from 'svelte-tweakpane-ui/Checkbox.svelte';
     import Text from 'svelte-tweakpane-ui/Text.svelte';
     import Button from 'svelte-tweakpane-ui/Button.svelte';
     import {type Theme } from 'svelte-tweakpane-ui';
@@ -32,8 +33,11 @@ Displays the main settings for the reflectivity curve.
         onTrace?: (result: TraceResult) => void;
     } = $props();
 
+    // Graph Settings
     let energy = $state<[number, number]>([30, 100]);
+    let steps: number = $state(100);
 
+    // Mirror Settings
     let mirror = $state({
         angle: 0.01,
         material: 'Au',
@@ -43,6 +47,8 @@ Displays the main settings for the reflectivity curve.
         linearPol_45: 0,
         CircularPol: 0
     });
+
+    let autoUpdateDensity: boolean = $state(true)
 
     let sending = $state(false);
     let message = $state('');
@@ -66,13 +72,12 @@ Displays the main settings for the reflectivity curve.
      * @param event Custom event with material string
      */
     function updateDensity(event: CustomEvent<{ value: string }>): void {
-        const normalizedMaterial = event.detail.value.trim();
-        if (isMaterialAllowed(normalizedMaterial)) {
-            mirror.material = normalizedMaterial;
-            mirror.density = getMaterialDensity(normalizedMaterial as MaterialSymbol);
-        }
-        else {
-
+        if (autoUpdateDensity){
+            const normalizedMaterial = event.detail.value.trim();
+            if (isMaterialAllowed(normalizedMaterial)) {
+                mirror.material = normalizedMaterial;
+                mirror.density = getMaterialDensity(normalizedMaterial as MaterialSymbol);
+            }
         }
     }
 
@@ -88,6 +93,7 @@ Displays the main settings for the reflectivity curve.
         const valid =
             inRange(energy[0], 0, 1000) &&
             inRange(energy[1], 0, 1000) &&
+            inRange(steps, 0, 10000) &&
             energy[0] <= energy[1] &&
             inRange(mirror.angle, -360, 360) &&
             inRange(mirror.density, -1, 100) &&
@@ -108,6 +114,7 @@ Displays the main settings for the reflectivity curve.
         const payload = {
             graphSettings: {
                 eV: energy, // == [energy[0], energy[1]]
+                steps,
             },
             mirrorSettings: {
                 angle: mirror.angle,
@@ -206,6 +213,21 @@ Displays the main settings for the reflectivity curve.
         </div>
         <span class="unit">eV</span>
     </div>
+    <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Stepper
+                    label="Steps"
+                    bind:value={steps}
+                    min={0}
+                    max={10000}
+                    step={1}
+                />
+            </Pane>
+
+        </div>
+    <span class="unit"></span>
+    </div>
 
     <h3>Mirror Settings</h3>
     <div class="row">
@@ -254,6 +276,16 @@ Displays the main settings for the reflectivity curve.
         <span class="unit">g/cm³</span>
     </div>
 
+        <div class="row">
+        <div class="field">
+            <Pane position="inline" theme={settingsTheme}>
+                <Checkbox bind:value={autoUpdateDensity} label="Auto Update Density" />
+            </Pane>
+        </div>
+        <span class="unit"></span>
+    </div>
+
+
     <div class="row">
         <div class="field">
             <Pane position="inline" theme={settingsTheme}>
@@ -269,6 +301,7 @@ Displays the main settings for the reflectivity curve.
         <span class="unit">nm</span> <!-- put the roughness unit here -->
     </div>
 
+    <!-- TODO: Below Polaritation Features not implemented yet into server methods. Does nothing currently -->
     <div class="row">
         <div class="field">
             <Pane position="inline" theme={settingsTheme}>
@@ -288,7 +321,7 @@ Displays the main settings for the reflectivity curve.
         <div class="field">
             <Pane position="inline" theme={settingsTheme}>
                 <Stepper
-                    label="p-polarization"
+                    label="rp-polarization"
                     bind:value={mirror.linearPol_45}
                     min={0}
                     max={1}
