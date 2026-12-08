@@ -12,6 +12,7 @@ Displays the main settings for the reflectivity curve.
     import Button from 'svelte-tweakpane-ui/Button.svelte';
     import {type Theme } from 'svelte-tweakpane-ui';
     import { HZBColorThemeLight } from './Colors';
+    import MATERIALS from '#lib/Materials.json';
 
     type TraceResult = {
         dataX: number[];
@@ -20,6 +21,8 @@ Displays the main settings for the reflectivity curve.
         density: number;
         angle: number;
     };
+
+    type MaterialSymbol = keyof typeof MATERIALS;
 
     let {
         endpoint = '/api/trace',
@@ -34,7 +37,7 @@ Displays the main settings for the reflectivity curve.
     let mirror = $state({
         angle: 0.01,
         material: 'Au',
-        density: -1,
+        density: getMaterialDensity("Au"),
         roughness: 1,
         linearPol_0: 0,
         linearPol_45: 0,
@@ -49,7 +52,33 @@ Displays the main settings for the reflectivity curve.
         return Number.isFinite(value) && value >= min && value <= max;
     }
 
-    /// Send data to server to be traced
+    function isMaterialAllowed(material: string): boolean {
+        return Object.hasOwn(MATERIALS, material.trim());
+    }
+
+    function getMaterialDensity(material: MaterialSymbol): number {
+        return MATERIALS[material];
+    }
+
+    // TODO: Possible refactor candidate
+    /**
+     * Updates `mirror.density`
+     * @param event Custom event with material string
+     */
+    function updateDensity(event: CustomEvent<{ value: string }>): void {
+        const normalizedMaterial = event.detail.value.trim();
+        if (isMaterialAllowed(normalizedMaterial)) {
+            mirror.material = normalizedMaterial;
+            mirror.density = getMaterialDensity(normalizedMaterial as MaterialSymbol);
+        }
+        else {
+
+        }
+    }
+
+    /**
+    * Send data to server to be traced
+    */
     async function trace() {
         if (sending) return;
 
@@ -65,11 +94,14 @@ Displays the main settings for the reflectivity curve.
             inRange(mirror.roughness, 0, 1) &&
             inRange(mirror.linearPol_0, -1, 1) &&
             inRange(mirror.linearPol_45, -1, 1) &&
-            inRange(mirror.CircularPol, -1, 1);
+            inRange(mirror.CircularPol, -1, 1) &&
+            isMaterialAllowed(mirror.material);
 
         if (!valid) {
             failed = true;
-            message = 'Please enter valid numbers within the specified ranges.';
+            message = isMaterialAllowed(mirror.material)
+                ? 'Please enter valid numbers within the specified ranges.'
+                : 'Please enter an allowed material symbol.';
             return;
         }
 
@@ -192,9 +224,16 @@ Displays the main settings for the reflectivity curve.
     </div>
 
     <div class="row">
-        <div class="field">
+        <div
+            class="field"
+            class:invalid-material={!isMaterialAllowed(mirror.material) /* invalid material */}
+        >
             <Pane position="inline" theme={settingsTheme}>
-                <Text label="Material" bind:value={mirror.material} />
+                <Text
+                    label="Material"
+                    bind:value={mirror.material}
+                    on:change={updateDensity}
+                />
             </Pane>
         </div>
         <span class="unit"></span>
@@ -206,7 +245,7 @@ Displays the main settings for the reflectivity curve.
                 <Stepper
                     label="Density"
                     bind:value={mirror.density}
-                    min={-1}
+                    min={0}
                     max={100}
                     step={0.01}
                 />
@@ -234,9 +273,9 @@ Displays the main settings for the reflectivity curve.
         <div class="field">
             <Pane position="inline" theme={settingsTheme}>
                 <Stepper
-                    label="LinearPol_0"
+                    label="s-Polarization"
                     bind:value={mirror.linearPol_0}
-                    min={-1}
+                    min={0}
                     max={1}
                     step={0.01}
                 />
@@ -249,9 +288,9 @@ Displays the main settings for the reflectivity curve.
         <div class="field">
             <Pane position="inline" theme={settingsTheme}>
                 <Stepper
-                    label="LinearPol_45"
+                    label="p-polarization"
                     bind:value={mirror.linearPol_45}
-                    min={-1}
+                    min={0}
                     max={1}
                     step={0.01}
                 />
@@ -261,17 +300,6 @@ Displays the main settings for the reflectivity curve.
     </div>
 
     <div class="row">
-        <div class="field">
-            <Pane position="inline" theme={settingsTheme}>
-                <Stepper
-                    label="CircularPol"
-                    bind:value={mirror.CircularPol}
-                    min={-1}
-                    max={1}
-                    step={0.01}
-                />
-            </Pane>
-        </div>
         <span class="unit"></span>
     </div>
 
@@ -325,6 +353,17 @@ Displays the main settings for the reflectivity curve.
     .field {
         flex: 1;
         min-width: 0;
+    }
+
+    .field.invalid-material :global(.tp-txtv_i) {
+        background: repeating-linear-gradient(
+            45deg,
+            var(--color-input-field-color),
+            var(--color-input-field-color) 10px,
+            #FDAFAF 10px,
+            #FDAFAF 20px
+        );
+        border-color: #dc2626;
     }
 
     .unit {

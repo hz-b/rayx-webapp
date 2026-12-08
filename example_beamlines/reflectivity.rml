@@ -24,9 +24,9 @@
     <z>0.0000000000000000</z>
    </param>
    <param id="worldXdirection" enabled="F">
-    <x>0.9999999847691291</x>
+    <x>0.6242887143330872</x>
     <y>0.0000000000000000</y>
-    <z>0.0001745329243133</z>
+    <z>0.7811937027116521</z>
    </param>
    <param id="worldYdirection" enabled="F">
     <x>0.0000000000000000</x>
@@ -54,7 +54,7 @@
    <param id="geometricalShape" comment="rectangle" enabled="T">0</param>
    <param id="totalWidth" enabled="T">50</param>
    <param id="totalLength" enabled="T">200</param>
-   <param id="grazingIncAngle" enabled="T">0.01</param>
+   <param id="grazingIncAngle" enabled="T">51.370000000000005</param>
    <param id="distancePreceding" enabled="T">100</param>
    <param id="azimuthalAngle" enabled="T">0</param>
    <param id="systemMount" comment="standalone" enabled="T">0</param>
@@ -67,9 +67,9 @@
    <param id="reflectivitySenkrecht" enabled="T">0.716391</param>
    <param id="reflectivityParallel" enabled="T">0.674078</param>
    <param id="reflectivityPhase" enabled="T">172.278</param>
-   <param id="elementSubstrate" enabled="T">Au</param>
+   <param id="elementSubstrate" enabled="T">Ag</param>
    <param id="roughnessSubstrate" enabled="T">1.0</param>
-   <param id="densitySubstrate" auto="F" enabled="T">-1.0</param>
+   <param id="densitySubstrate" auto="F" enabled="T">10.49</param>
    <param id="surfaceCoating" comment="Substrate only" enabled="T">0</param>
    <param id="coatingFile" absolute="" enabled="F" />
    <param id="numberLayer" enabled="F">2</param>
