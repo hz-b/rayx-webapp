@@ -11,9 +11,9 @@ Displays the main settings for the reflectivity curve.
     import Checkbox from 'svelte-tweakpane-ui/Checkbox.svelte';
     import Text from 'svelte-tweakpane-ui/Text.svelte';
     import Button from 'svelte-tweakpane-ui/Button.svelte';
-    import {type Theme } from 'svelte-tweakpane-ui';
-    import { HZBColorThemeLight } from './Colors';
     import MATERIALS from '#lib/Materials.json';
+    import { createCsvFile, createJsonFile, createTsvFile, type TraceMetadata } from '../file_handling/FileHandler';
+    import { settingsTheme } from '#lib/components/themes/TweakpaneTheme.ts';
 
     type TraceResult = {
         dataX: number[];
@@ -53,6 +53,9 @@ Displays the main settings for the reflectivity curve.
     let sending = $state(false);
     let message = $state('');
     let failed = $state(false);
+    let traceResult = $state<TraceResult | null>(null);
+    let traceMetadata = $state<TraceMetadata | null>(null);
+    let downloadFormat = $state<'json' | 'csv' | 'tsv'>('csv');
 
     function inRange(value: number, min: number, max: number) {
         return Number.isFinite(value) && value >= min && value <= max;
@@ -126,6 +129,7 @@ Displays the main settings for the reflectivity curve.
                 circularPol: mirror.CircularPol
             }
         };
+        const submittedMetadata: TraceMetadata = payload;
 
         sending = true;
 
@@ -143,6 +147,8 @@ Displays the main settings for the reflectivity curve.
             }
 
             const result = (await response.json()) as TraceResult;
+            traceResult = result;
+            traceMetadata = submittedMetadata;
             onTrace?.(result);
             message = 'Trace complete.';
         } catch (error) {
@@ -156,45 +162,21 @@ Displays the main settings for the reflectivity curve.
         }
     }
 
-    const settingsTheme: Theme = {
+    function downloadData(): void {
+        if (!traceResult || !traceMetadata) return;
 
-        // Overall appearance
-        baseBackgroundColor: 'transparent',
-        baseShadowColor: 'transparent',
-        baseFontFamily: 'Roboto, sans-serif',
-        baseBorderRadius: '8px',
-
-        // Control shape and layout
-        bladeBorderRadius: '5px',
-        bladeHorizontalPadding: '8px',
-        bladeValueWidth: '50%',
-
-        // Headers and spacing
-        containerHorizontalPadding: '8px',
-        containerVerticalPadding: '8px',
-        containerUnitSize: '28px',
-        containerUnitSpacing: '8px',
-
-        // Labels
-        labelForegroundColor: '#475569',
-
-        // Inputs
-        inputBackgroundColor: HZBColorThemeLight.input_field_color,
-        inputBackgroundColorHover: HZBColorThemeLight.input_field_hover,
-        inputBackgroundColorFocus: HZBColorThemeLight.input_field_focus,
-        inputBackgroundColorActive: HZBColorThemeLight.input_field_focus,
-        inputForegroundColor: HZBColorThemeLight.text_on_white,
-
-        // Slider tracks
-        grooveForegroundColor: HZBColorThemeLight.primary,
-
-        // Buttons
-        buttonBackgroundColor: HZBColorThemeLight.primary,
-        buttonBackgroundColorHover: HZBColorThemeLight.secondary,
-        buttonBackgroundColorFocus: HZBColorThemeLight.secondary,
-        buttonBackgroundColorActive: HZBColorThemeLight.third_option,
-        buttonForegroundColor: HZBColorThemeLight.text_on_black
-    };
+        const file = downloadFormat === 'json'
+            ? createJsonFile(traceResult, traceMetadata)
+            : downloadFormat === 'tsv'
+              ? createTsvFile(traceResult, traceMetadata)
+              : createCsvFile(traceResult, traceMetadata);
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = file.name;
+        link.click();
+        URL.revokeObjectURL(url);
+    }
 </script>
 
 <div class="trace-settings" aria-busy={sending}>
@@ -285,7 +267,7 @@ Displays the main settings for the reflectivity curve.
         <span class="unit"></span>
     </div>
 
-
+    <!--
     <div class="row">
         <div class="field">
             <Pane position="inline" theme={settingsTheme}>
@@ -298,10 +280,10 @@ Displays the main settings for the reflectivity curve.
                 />
             </Pane>
         </div>
-        <span class="unit">nm</span> <!-- put the roughness unit here -->
+        <span class="unit">nm</span> put the roughness unit here
     </div>
 
-    <!-- TODO: Below Polaritation Features not implemented yet into server methods. Does nothing currently -->
+    TODO: Below Polaritation Features not implemented yet into server methods. Does nothing currently
     <div class="row">
         <div class="field">
             <Pane position="inline" theme={settingsTheme}>
@@ -335,7 +317,7 @@ Displays the main settings for the reflectivity curve.
     <div class="row">
         <span class="unit"></span>
     </div>
-
+    -->
     <Pane position="inline" theme={settingsTheme}>
         <Button
             title={sending ? 'Sending…' : 'Trace'}
@@ -343,7 +325,23 @@ Displays the main settings for the reflectivity curve.
             on:click={trace}
         />
     </Pane>
-
+    <div class="download-controls">
+        <div class="download-button">
+            <Pane position="inline" theme={settingsTheme}>
+                <Button
+                    title="Download Data"
+                    disabled={!traceResult || !traceMetadata}
+                    on:click={downloadData}
+                />
+            </Pane>
+        </div>
+        <select id="download-format" bind:value={downloadFormat}>
+            <option value="json">.json</option>
+            <option value="csv">.csv</option>
+            <option value="tsv">.tsv</option>
+        </select>
+    </div>
+    <hr/>
     <p role="status" class:error={failed}>{message}</p>
 </div>
 
@@ -352,6 +350,64 @@ Displays the main settings for the reflectivity curve.
         width: 100%;
         min-width: 0;
         overflow: hidden;
+    }
+
+    .download-controls {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin-top: 0.75rem;
+        padding-right: 8px;     /* That the File Format is correctly alligned */
+    }
+
+    .download-button {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .download-button > :global(div) {
+        width: 100%;
+        align-self: center;
+    }
+
+    .download-button :global(.tp-btnv) {
+        width: 100%;
+        height: 28px;
+    }
+
+    .download-button :global(.tp-btnv_t) {
+        width: 100%;
+        height: 28px;
+        border-radius: 5px 0 0 5px;
+    }
+
+    .download-button :global(.tp-btnv button) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 28px;
+        border-radius: 5px 0 0 5px;
+    }
+
+    .download-controls select {
+        box-sizing: border-box;
+        height: 28px;
+        padding: 0 0.5rem;
+        text-align: center;
+        border: 0;
+        border-radius: 0 5px 5px 0;
+        background: #08477b;
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .download-controls select:hover,
+    .download-controls select:focus-visible {
+        background: #0f82e1;
+        outline: none;
     }
 
     /* Label */

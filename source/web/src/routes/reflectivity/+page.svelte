@@ -1,9 +1,9 @@
 <script lang="ts">
-    import ContentWindow from "#lib/components/ContentWindow.svelte";
-    import Header from "#lib/components/Header.svelte";
-    import ReflectivityTraceSettings from "#lib/components/ReflectivityTraceSettings.svelte";
-    import ReflectivityGraph from "#lib/components/ReflectivityGraph.svelte";
-    import DisclaimerTable from "#lib/components/DisclaimerTable.svelte";
+    import ContentWindow from "#lib/components/ui/ContentWindow.svelte";
+    import Header from "#lib/components/ui/Header.svelte";
+    import ReflectivityTraceSettings from "#lib/components/forms/ReflectivityTraceSettings.svelte";
+    import ReflectivityGraph from "#lib/components/ui/ReflectivityGraph.svelte";
+    import DisclaimerTable from "#lib/components/ui/DisclaimerTable.svelte";
 
     let traceResult = $state<{
         dataX: number[];
