@@ -16,14 +16,14 @@
 
 <Header/>
 <main>
-    <ContentWindow title="Settings" width={30} expandable>
+    <ContentWindow title="Settings" width={35} expandable>
         <ReflectivityTraceSettings
             endpoint="http://localhost:8000/api/reflectivity"
             onTrace={(result) => (traceResult = result)}
         />
         <DisclaimerTable />
     </ContentWindow>
-    <ContentWindow title="Graph Viewer" width={70}>
+    <ContentWindow title="Graph Viewer" width={65}>
         <ReflectivityGraph
             dataX={traceResult?.dataX}
             dataY={traceResult?.dataY}
@@ -37,7 +37,15 @@
 <style>
     main{
         margin: 2rem;
+        flex-flow: row;
         display: flex;
         height: 80vh;
+    }
+
+    @media (max-width: 1000px){
+        main{
+            flex-flow: column;
+            height: 100%;
+        }
     }
 </style>
